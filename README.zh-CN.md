@@ -105,11 +105,10 @@ ROS 2 <-> WebSocket bridge <-> Web MuJoCo（默认，SPZ/Mesh）
 
 ## 环境要求
 
-本项目在 x86_64 Ubuntu 22.04、ROS 2 Humble、Docker 和 `rbnx 0.1.0` 上完成
-端到端测试。新用户需要：
+本项目面向使用 ROS 2 Humble 的 x86_64 Ubuntu 22.04。新用户需要：
 
 - Docker Engine 和 Compose plugin，当前用户可以执行 `docker ps`；
-- Node.js 20 或更高版本、Python 3 和 `curl`；
+- Node.js 20 或更高版本、Python 3、`uv` 和 `curl`；
 - Web 后端需要支持 WebGL 2 的桌面图形会话；无显示器的机器改用 `SIM_HEADLESS=1`；
 - 原生后端需要 X11/WSLg、可用的硬件 OpenGL 和 `/dev/dxg`；
 - 可用的 Robonix 源码树及 `rbnx` 命令；
@@ -123,7 +122,9 @@ MuJoCo 物理步进仍在 CPU 上执行，viewer 和 RGB 离屏渲染使用 GPU�
 
 ### 1. 安装 Robonix
 
-若机器上还没有 Robonix，先按[官方方式](https://book.robonix.ai/)安装并登记源码树。
+按[官方方式](https://book.robonix.ai/)从 Robonix 源码安装。请使用支持由
+`rbnx codegen` 管理 Python 工具链的版本，例如当前的 `dev` 分支，再用
+`rbnx setup /path/to/robonix` 登记同一份源码。
 
 ### 2. 获取并配置本体包
 
