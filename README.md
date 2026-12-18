@@ -113,11 +113,10 @@ and [simulation architecture](docs/ARCHITECTURE.md).
 
 ## Requirements
 
-The end-to-end setup is tested on x86_64 Ubuntu 22.04 with ROS 2 Humble, Docker,
-and `rbnx 0.1.0`. You need:
+The deployment targets x86_64 Ubuntu 22.04 with ROS 2 Humble. You need:
 
 - Docker Engine with the Compose plugin; the current user must be able to run `docker ps`;
-- Node.js 20 or newer, Python 3, and `curl`;
+- Node.js 20 or newer, Python 3, `uv`, and `curl`;
 - a WebGL 2 desktop session for the Web backend, or `SIM_HEADLESS=1` on a machine without a display;
 - X11/WSLg, hardware OpenGL, and `/dev/dxg` for the native backend;
 - a Robonix source tree and the `rbnx` command;
@@ -132,8 +131,10 @@ native viewer; camera rendering remains GPU-backed.
 
 ### 1. Install Robonix
 
-Install Robonix using the [official documentation](https://book.robonix.ai/) and
-make its source tree available locally.
+Install Robonix from a checkout whose `rbnx codegen` manages its Python
+toolchain, such as the current `dev` branch. Follow the
+[official documentation](https://book.robonix.ai/) and register that checkout
+with `rbnx setup /path/to/robonix`.
 
 ### 2. Configure this body package
 
